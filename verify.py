@@ -166,6 +166,10 @@ def report_policy_sensitivity(rows):
             shifts = [s - d for s, d in zip(solo, dual)]
             print(f"  Solo minus dual policy change: {percentage_points(shifts):+.2f} pp")
             if plan == "Oracle plan":
+                expected = ((-74, 12, 86, 27, 84, 86), (-38, -39, -1, 1, 0, 3))[index]
+                actual = (sum(dual), sum(solo), sum(shifts), *minimum_deletion(shifts))
+                if actual != expected:
+                    raise ValueError(f"Reported plan contrast differs for {model}: {actual}")
                 size, previous, removed = minimum_deletion(shifts)
                 print(f"  Total contrast {sum(shifts):+d}; min omissions to erase sign: {size}"
                       f" (previous prefix {previous}, final prefix {removed})")
