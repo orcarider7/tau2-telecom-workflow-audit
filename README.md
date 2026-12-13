@@ -4,6 +4,10 @@ In τ²-Bench, a model troubleshoots a simulated customer's phone. The model can
 
 中文摘要：在 114 个相同任务上复现了原图的全部 12 个数值。给定正确操作步骤后，更详细的说明让 GPT‑4.1 在与用户协作时少成功了 74 次，独立操作时多成功了 12 次。o4-mini 在两种条件下都少成功了约 40 次。每个条件共有 456 次记录。
 
+## Why compare the same tasks across control modes?
+
+The original τ-bench evaluates whether an agent can reach a desired state while following a policy and interacting with a simulated user. τ²-Bench gives the simulated user actions that also change the shared state. Its telecom experiment varies both coordination and the instructions available to the agent. Once an oracle plan supplies the action sequence, the remaining question is whether the change of manual coincides with a different success gap in solo and dual control. Matching the archived counts by task tests whether the aggregate change survives omission of the tasks with the strongest observed contributions. It does not require aligning separate runs or identifying a causal mechanism. [Yao et al., τ-bench](https://arxiv.org/abs/2406.12045) · [Barres et al., τ²-Bench](https://proceedings.mlr.press/v306/barres26a.html)
+
 ## Reproducing Figure 4
 
 Entries are successful trials out of 456, from 114 tasks with four trials each. The first three columns reproduce all 12 bars in both the preprint and the conference paper at their printed precision. The last column uses a fourth condition in the same release. The original and workflow rows differ in the policy document supplied to the agent. [Pinned source files](https://github.com/sierra-research/tau2-bench/tree/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/results/final) · [Original scoring function](https://github.com/sierra-research/tau2-bench/blob/37199f36924c8896f5e048360691f8476cd89ba1/src/tau2/metrics/agent_metrics.py)
